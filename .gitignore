@@ -1,0 +1,10 @@
+node_modules/
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+uploads/
+img/temp/
+backup/
