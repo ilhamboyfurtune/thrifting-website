@@ -38,6 +38,13 @@
                     </a>
                 </li>
                 
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('galeri') ? 'active' : '' }}" href="{{ route('galeri') }}">
+                        <span class="nav-icon"><i class="fas fa-images"></i></span>
+                        <span class="nav-text">Galeri</span>
+                        <span class="nav-indicator"></span>
+                    </a>
+                </li>
                 <!-- Categories Dropdown -->
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" href="#" id="kategoriDropdown" role="button" data-bs-toggle="dropdown">
