@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Gallery;
+use App\Models\Order;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -12,6 +14,7 @@ class ShopController extends Controller
     {
         return view('shop.home', [
             'produkBaru' => Product::with('category')->latest('id')->take(8)->get(),
+            'pesananSelesai' => Order::where('status', 'selesai')->count(),
             'totalProduk' => Product::count(),
         ]);
     }
@@ -39,6 +42,14 @@ class ShopController extends Controller
             ->withQueryString();
 
         return view('shop.index', ['products' => $products, 'categories' => Category::orderBy('nama')->get()]);
+    }
+
+    public function galeri(Request $request)
+    {
+        $galleries = Gallery::when($request->string('search')->toString(), fn ($q, $v) => $q->where('judul', 'like', "%{$v}%"))
+            ->latest('id')->get();
+
+        return view('shop.galeri', compact('galleries'));
     }
 
     public function show(Product $product)

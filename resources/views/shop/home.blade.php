@@ -126,7 +126,7 @@
                     <div class="stat-icon">
                         <i class="fas fa-shopping-bag"></i>
                     </div>
-                    <h3 class="stat-number">{{ \App\Models\Order::where('status', 'selesai')->count() }}</h3>
+                    <h3 class="stat-number">{{ $pesananSelesai }}</h3>
                     <p class="text-muted mb-0">Orders Completed</p>
                 </div>
                 

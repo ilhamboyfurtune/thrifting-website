@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="dark">
+<html data-bs-theme="dark" lang="id" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -737,6 +737,7 @@
 }
     </style>
 @endverbatim
+<link rel="stylesheet" href="{{ asset('css/toko.css') }}">
 </head>
 <body>
     

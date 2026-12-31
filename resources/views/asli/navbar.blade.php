@@ -132,14 +132,6 @@
             
             <!-- Right Side Elements -->
             <div class="navbar-right">
-                <!-- Theme Toggle Button -->
-                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme">
-                    <div class="theme-toggle-inner">
-                        <i class="fas fa-sun theme-icon-light"></i>
-                        <i class="fas fa-moon theme-icon-dark"></i>
-                    </div>
-                    <span class="theme-status">Dark</span>
-                </button>
                 
                 <!-- User Menu -->
                 <div class="user-menu">
@@ -870,7 +862,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Load saved theme from localStorage
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') {
-        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('light-mode');
         if (themeStatus) themeStatus.textContent = 'Light';
     } else if (savedTheme === 'dark') {
         document.documentElement.classList.remove('light-mode');
@@ -878,7 +870,7 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
         // Check system preference
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-            document.documentElement.classList.add('light-mode');
+            document.documentElement.classList.remove('light-mode');
             if (themeStatus) themeStatus.textContent = 'Light';
         } else {
             localStorage.setItem('theme', 'dark');
@@ -915,7 +907,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 showToast('🌙 Dark Mode Activated', 'success');
             } else {
                 // Switch to LIGHT mode
-                document.documentElement.classList.add('light-mode');
+                document.documentElement.classList.remove('light-mode');
                 localStorage.setItem('theme', 'light');
                 if (themeStatus) themeStatus.textContent = 'Light';
                 showToast('☀️ Light Mode Activated', 'success');

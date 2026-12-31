@@ -56,7 +56,7 @@ class AlurPesananTest extends TestCase
 
     public function test_semua_menu_bisa_dibuka(): void
     {
-        foreach (['/', '/produk?kategori=x', '/galeri', '/info', '/login', '/register', '/forgot-password'] as $u) $this->get($u)->assertOk();
+        foreach (['/', '/produk?kategori=x', '/galeri?search=a', '/info', '/login', '/register', '/forgot-password'] as $u) $this->get($u)->assertOk();
         $admin = User::factory()->create();
         $admin->forceFill(['role' => 'admin'])->save();
         $this->actingAs($admin);

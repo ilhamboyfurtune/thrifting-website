@@ -4,7 +4,6 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Middleware\AdminOnly;
-use App\Models\Gallery;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\OrderController;
@@ -14,7 +13,7 @@ Route::get('/', [ShopController::class, 'home'])->name('home');
 Route::get('/produk', [ShopController::class, 'index'])->name('produk.index');
 Route::get('/produk/{product}', [ShopController::class, 'show'])->name('produk.show');
 
-Route::get('/galeri', fn () => view('shop.galeri', ['galleries' => Gallery::latest('id')->get()]))->name('galeri');
+Route::get('/galeri', [ShopController::class, 'galeri'])->name('galeri');
 
 Route::view('/info', 'shop.info')->name('info');
 
