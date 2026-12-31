@@ -860,9 +860,9 @@
                                         <input type="checkbox" id="terms" name="terms" required>
                                         <label for="terms">
                                             I agree to the 
-                                            <a href="#" onclick="showTerms(event)">Terms & Conditions</a> 
+                                            <a href="{{ route('info') }}#syarat" target="_blank">Terms & Conditions</a> 
                                             and 
-                                            <a href="#" onclick="showPrivacy(event)">Privacy Policy</a>
+                                            <a href="{{ route('info') }}#privasi" target="_blank">Privacy Policy</a>
                                         </label>
                                     </div>
                                 </div>

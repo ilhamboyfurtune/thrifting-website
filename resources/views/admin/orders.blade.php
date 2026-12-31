@@ -4,9 +4,14 @@
 <div class="row g-3 mb-4">
 @foreach ($stat as $label => $nilai)<div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">{{ $label }}<div class="h4 mb-0">{{ $nilai }}</div></div></div></div>@endforeach
 </div>
+<div class="tk-chips">
+<a href="{{ route('admin.orders.index') }}" class="{{ request('status') ? '' : 'on' }}">Semua</a>
+@foreach (\App\Models\Order::STATUS as $s)<a href="{{ route('admin.orders.index', ['status' => $s]) }}" class="{{ request('status') === $s ? 'on' : '' }}">{{ ucfirst($s) }}</a>@endforeach
+</div>
 @forelse ($orders as $o)
     <div class="card mb-3"><div class="card-body">
-        <strong>Pesanan #{{ $o->id }}</strong> · {{ $o->created_at->format('d/m/Y H:i') }} · {{ ucfirst($o->status) }}
+        <strong>Pesanan #{{ $o->id }}</strong> · {{ $o->created_at->format('d/m/Y H:i') }}
+        @include('shop._status')
         @foreach ($o->items as $i)<div>{{ $i->nama }} × {{ $i->qty }}</div>@endforeach
         <div>Total: Rp {{ number_format($o->total, 0, ',', '.') }}</div>
         <div>Kirim ke: {{ $o->alamat }} ({{ $o->telepon }})</div>

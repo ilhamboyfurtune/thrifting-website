@@ -875,6 +875,7 @@
 }
     </style>
 @endverbatim
+<link rel="stylesheet" href="{{ asset('css/toko.css') }}">
 </head>
 <body>
     <!-- Navbar -->

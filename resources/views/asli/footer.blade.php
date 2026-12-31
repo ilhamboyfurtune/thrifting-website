@@ -77,13 +77,9 @@
             <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-duration="600" data-aos-delay="200">
                 <h5 class="footer-heading">Company</h5>
                 <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Sustainability</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
-                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="{{ route('info') }}#tentang"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="{{ route('info') }}#privasi"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="{{ route('info') }}#syarat"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
                 </ul>
             </div>
             

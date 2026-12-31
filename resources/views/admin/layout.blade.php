@@ -630,8 +630,9 @@
     </style>
 @endverbatim
 <style>.main-content .bg-white{background:transparent!important}</style>
+<link rel="stylesheet" href="{{ asset('css/toko.css') }}">
 </head>
-<body>
+<body data-tk="admin">
 <div class="floating-bg bg-1"></div><div class="floating-bg bg-2"></div><div class="floating-bg bg-3"></div>
 <div class="sidebar" id="sidebar">
 <div class="logo"><div class="logo-icon"><i class="fas fa-archive"></i></div><div><div class="logo-text">Ilham Boy Furtune</div><div class="logo-sub">Premium Dashboard</div></div></div>

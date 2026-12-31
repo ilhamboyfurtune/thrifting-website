@@ -94,7 +94,7 @@ class OrderController extends Controller
     {
         $rupiah = 'Rp '.number_format(Order::whereIn('status', ['diproses', 'dikirim', 'selesai'])->sum('total'), 0, ',', '.');
         return view('admin.orders', [
-            'orders' => Order::with('items', 'user')->latest('id')->get(),
+            'orders' => Order::with('items', 'user')->when(request('status'), fn ($q, $s) => $q->where('status', $s))->latest('id')->get(),
             'stat' => [
                 'Pendapatan' => $rupiah,
                 'Total pesanan' => Order::count(),

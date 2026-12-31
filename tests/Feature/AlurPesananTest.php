@@ -53,4 +53,13 @@ class AlurPesananTest extends TestCase
         $this->actingAs($user)->delete('/profile', ['password' => 'password']);
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_semua_menu_bisa_dibuka(): void
+    {
+        foreach (['/', '/produk?kategori=x', '/galeri', '/info', '/login', '/register', '/forgot-password'] as $u) $this->get($u)->assertOk();
+        $admin = User::factory()->create();
+        $admin->forceFill(['role' => 'admin'])->save();
+        $this->actingAs($admin);
+        foreach (['/profile', '/keranjang', '/pesanan', '/admin/products', '/admin/products/create', '/admin/categories', '/admin/galleries', '/admin/orders?status=batal'] as $u) $this->get($u)->assertOk();
+    }
 }

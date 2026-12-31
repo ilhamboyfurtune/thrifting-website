@@ -16,6 +16,8 @@ Route::get('/produk/{product}', [ShopController::class, 'show'])->name('produk.s
 
 Route::get('/galeri', fn () => view('shop.galeri', ['galleries' => Gallery::latest('id')->get()]))->name('galeri');
 
+Route::view('/info', 'shop.info')->name('info');
+
 Route::get('/dashboard', fn () => redirect()->route(auth()->user()->role === 'admin' ? 'admin.products.index' : 'home'))
     ->middleware('auth')->name('dashboard');
 
