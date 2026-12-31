@@ -62,4 +62,13 @@ class AlurPesananTest extends TestCase
         $this->actingAs($admin);
         foreach (['/profile', '/keranjang', '/pesanan', '/admin/products', '/admin/products/create', '/admin/categories', '/admin/galleries', '/admin/orders?status=batal'] as $u) $this->get($u)->assertOk();
     }
+
+    public function test_foto_galeri_terpasang_sekali(): void
+    {
+        Storage::fake('public');
+        $this->seed(\Database\Seeders\GaleriSeeder::class);
+        $this->seed(\Database\Seeders\GaleriSeeder::class);
+        $this->assertSame(13, \App\Models\Gallery::count());
+        $this->get('/galeri')->assertOk()->assertSee('Saya saat mengerjakan proyek');
+    }
 }

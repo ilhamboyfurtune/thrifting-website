@@ -45,3 +45,5 @@ body{background:#0a0a0f!important;color:#f0f0f5}
 [data-tk=admin] .table td,[data-tk=admin] .table th{vertical-align:middle;padding:12px}
 [data-tk=admin] .table th{color:#00ff9d}
 [data-tk=admin] .card,[data-tk=admin] .table-responsive{border-radius:14px}
+.tk-gal img{object-fit:contain;background:#121218;border:1px solid #2a2a35}
+[data-tk=admin] .logo-text,[data-tk=admin] .user-name{color:#f0f0f5!important;-webkit-text-fill-color:#f0f0f5}

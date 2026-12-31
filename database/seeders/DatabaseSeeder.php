@@ -12,6 +12,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(GaleriSeeder::class);
+
         $password = env('ADMIN_PASSWORD');
         if (! $password) {
             throw new \RuntimeException('Isi ADMIN_PASSWORD di file .env dulu.');
