@@ -30,10 +30,13 @@
                                         <i class="fas fa-eye me-2"></i>View Details
                                     </a>
                                     @auth
-                                    <a href="#" 
-                                       class="btn btn-primary">
-                                        <i class="fas fa-shopping-cart me-2"></i>Add to Cart
-                                    </a>
+                                    @if ($p->stok > 0)
+                                    <form method="POST" action="{{ route('cart.add', $p) }}" class="d-grid">@csrf
+                                        <button class="btn btn-primary"><i class="fas fa-shopping-cart me-2"></i>Add to Cart</button>
+                                    </form>
+                                    @else
+                                    <button class="btn btn-secondary" disabled>Stok habis</button>
+                                    @endif
                                     @else
                                     <a href="{{ route('login') }}" class="btn btn-primary">
                                         <i class="fas fa-sign-in-alt me-2"></i>Login to Buy

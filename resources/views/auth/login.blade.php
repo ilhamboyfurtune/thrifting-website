@@ -593,7 +593,7 @@
                                         <input type="checkbox" id="rememberMe" name="remember">
                                         <label for="rememberMe">Remember me</label>
                                     </div>
-                                    <a href="#" class="forgot-password" onclick="showForgotPassword(event)">
+                                    <a href="{{ route('password.request') }}" class="forgot-password">
                                         <i class="fas fa-key me-1"></i>Forgot password?
                                     </a>
                                 </div>

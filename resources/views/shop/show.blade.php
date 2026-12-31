@@ -748,7 +748,7 @@
             <ol class="breadcrumb mb-0">
                 <li class="breadcrumb-item"><a href="{{ route('home') }}"><i class="fas fa-home me-1"></i>Home</a></li>
                 <li class="breadcrumb-item"><a href="{{ route('produk.index') }}">Products</a></li>
-                <li class="breadcrumb-item"><a href="produk.php?kategori={{ urlencode($product->category->nama) }}">{{ ucfirst($product->category->nama) }}</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('produk.index', ['kategori' => $product->category->nama]) }}">{{ ucfirst($product->category->nama) }}</a></li>
                 <li class="breadcrumb-item active">{{ \Illuminate\Support\Str::limit($product->nama, 30, '') }}...</li>
             </ol>
         </div>
@@ -875,12 +875,13 @@
                 <div class="action-buttons">
                     @if($product->stok > 0)
                         @auth
-                        <button class="btn-action btn-primary-custom" id="addToCartBtn" onclick="alert(\'Fitur keranjang belum tersedia\')" data-id="{{ $product->id }}" data-qty="1">
+                        <form id="beliForm" method="POST" action="{{ route('cart.add', $product) }}">@csrf<input type="hidden" name="qty" id="qtyKirim" value="1"></form>
+                        <button type="button" class="btn-action btn-primary-custom" id="addToCartBtn" onclick="qtyKirim.value=quantityInput.value;beliForm.submit()" data-id="{{ $product->id }}" data-qty="1">
                             <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
                         </button>
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <button class="btn-action btn-outline-custom w-100" id="buyNowBtn" onclick="alert(\'Fitur keranjang belum tersedia\')" data-id="{{ $product->id }}">
+                                <button type="button" class="btn-action btn-outline-custom w-100" id="buyNowBtn" onclick="qtyKirim.value=quantityInput.value;beliForm.submit()" data-id="{{ $product->id }}">
                                     <i class="fas fa-bolt"></i> Beli Langsung
                                 </button>
                             </div>
@@ -902,24 +903,8 @@
                 
                 
                 <div class="features-grid">
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-shipping-fast"></i>
-                        </div>
-                        <div>
-                            <h6 class="fw-bold mb-0">Gratis Ongkir</h6>
-                            <small class="text-muted">Min. belanja Rp 200k</small>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-undo-alt"></i>
-                        </div>
-                        <div>
-                            <h6 class="fw-bold mb-0">Garansi 7 Hari</h6>
-                            <small class="text-muted">Return jika tidak sesuai</small>
-                        </div>
-                    </div>
+                    
+                    
                     <div class="feature-item">
                         <div class="feature-icon">
                             <i class="fas fa-shield-alt"></i>
@@ -929,15 +914,7 @@
                             <small class="text-muted">100% asli terjamin</small>
                         </div>
                     </div>
-                    <div class="feature-item">
-                        <div class="feature-icon">
-                            <i class="fas fa-headset"></i>
-                        </div>
-                        <div>
-                            <h6 class="fw-bold mb-0">Support 24/7</h6>
-                            <small class="text-muted">Bantuan kapan saja</small>
-                        </div>
-                    </div>
+                    
                 </div>
             </div>
         </div>

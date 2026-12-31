@@ -97,12 +97,10 @@
                 
                 <!-- Cart -->
                 <li class="nav-item">
-                    <a class="nav-link " href="#">
+                    <a class="nav-link " href="{{ route('cart') }}">
                         <span class="nav-icon cart-icon">
                             <i class="fas fa-shopping-cart"></i>
-                            {{--
-                            <span class="cart-count"></span>
-                            --}}
+                            @if ($jumlah = array_sum(session('cart', [])))<span class="cart-count">{{ $jumlah }}</span>@endif
                         </span>
                         <span class="nav-text">Cart</span>
                         <span class="nav-indicator"></span>
@@ -163,7 +161,7 @@
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
                                 <i class="fas fa-user"></i> Profile
                             </a></li>
-                            <li><a class="dropdown-item" href="#">
+                            <li><a class="dropdown-item" href="{{ route('orders') }}">
                                 <i class="fas fa-history"></i> My Orders
                             </a></li>
                             <li><hr class="dropdown-divider"></li>

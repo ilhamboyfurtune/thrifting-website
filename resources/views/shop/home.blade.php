@@ -126,25 +126,13 @@
                     <div class="stat-icon">
                         <i class="fas fa-shopping-bag"></i>
                     </div>
-                    <h3 class="stat-number">500+</h3>
+                    <h3 class="stat-number">{{ \App\Models\Order::where('status', 'selesai')->count() }}</h3>
                     <p class="text-muted mb-0">Orders Completed</p>
                 </div>
                 
-                <div class="stat-card" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="200">
-                    <div class="stat-icon">
-                        <i class="fas fa-shipping-fast"></i>
-                    </div>
-                    <h3 class="stat-number">24/7</h3>
-                    <p class="text-muted mb-0">Fast Delivery</p>
-                </div>
                 
-                <div class="stat-card" data-aos="zoom-in" data-aos-duration="600" data-aos-delay="300">
-                    <div class="stat-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3 class="stat-number">98%</h3>
-                    <p class="text-muted mb-0">Satisfaction</p>
-                </div>
+                
+                
             </div>
         </div>
     </section>

@@ -638,6 +638,7 @@
 <ul class="nav-menu">
 <li class="nav-item"><a href="{{ route('admin.products.index') }}" class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}"><i class="fas fa-tshirt"></i><span>Products</span></a></li>
 <li class="nav-item"><a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}"><i class="fas fa-tags"></i><span>Categories</span></a></li>
+<li class="nav-item"><a href="{{ route('admin.orders.index') }}" class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"><i class="fas fa-receipt"></i><span>Pesanan</span></a></li>
 <li class="nav-item"><a href="{{ route('admin.galleries.index') }}" class="nav-link {{ request()->routeIs('admin.galleries.*') ? 'active' : '' }}"><i class="fas fa-images"></i><span>Gallery</span></a></li>
 <li class="nav-item"><a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"><i class="fas fa-store"></i><span>Lihat Toko</span></a></li>
 </ul>

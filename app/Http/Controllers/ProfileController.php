@@ -48,6 +48,10 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->orders()->exists()) {
+            return back()->withErrors(['password' => 'Akun dengan riwayat pesanan tidak bisa dihapus.'], 'userDeletion');
+        }
+
         Auth::logout();
 
         $user->delete();
